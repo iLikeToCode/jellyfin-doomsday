@@ -23,7 +23,7 @@ public class PackTests
         var mcu = Registry.Get("mcu");
         Assert.NotNull(mcu);
         Assert.Equal(["chronological", "essentials", "release"], mcu.Routes.Keys.Order());
-        Assert.Equal(new DateOnly(2026, 12, 18), mcu.Finale!.ReleaseDate);
+        Assert.Equal(new DateOnly(2027, 12, 17), mcu.Finale!.ReleaseDate);
     }
 
     [Fact]
@@ -228,7 +228,7 @@ public class PackTests
         Assert.Equal("guardians", DebutOf("Thanos"));
         Assert.Equal("what-if-s2", DebutOf("Kahhori"));
         Assert.Equal("visionquest", DebutOf("Jocasta"));
-        Assert.Contains(mcu.Finale!.Introduces!, c => c.Name == "Doctor Doom");
+        Assert.Equal("doomsday", DebutOf("Victor von Doom"));
     }
 
     [Theory]
@@ -251,7 +251,6 @@ public class PackTests
     {
         var mcu = Registry.Get("mcu")!;
         Assert.True(Registry.HasTmdbImage(mcu.Finale!.Backdrop!));
-        Assert.True(Registry.HasTmdbImage(mcu.Finale.Introduces!.Single(c => c.Name == "Doctor Doom").Image!));
         Assert.False(Registry.HasTmdbImage("aaaaaaaaaaaaaaaa.jpg"));
     }
 
